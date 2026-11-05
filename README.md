@@ -40,6 +40,14 @@ With a clean dashboard, task categories, priority levels, and daily progress tra
 - Responsive interface for different screen sizes
 
 
+## 🧑‍🎓 Team Members
+- Yasmin Omar 
+- Fatma Sobhy
+- Mohammed Abdilwahab
+- Ibrahim Mahmoud
+- Zyad ashraf
+
+  
 ## 🛠️ Tech Stack
 
 <p align="center">
