@@ -1,0 +1,2 @@
+.empty { text-align: center; padding: 2.5rem 1rem; }
+.icon { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--mq-soft); color: var(--mq-primary); font-size: 1.4rem; margin-bottom: 0.75rem; }

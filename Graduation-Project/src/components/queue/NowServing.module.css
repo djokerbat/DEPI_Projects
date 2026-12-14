@@ -1,0 +1,4 @@
+.panel { background: var(--mq-primary); color: #fff; border-radius: 16px; padding: 1.75rem; text-align: center; height: 100%; }
+.caption { font-weight: 700; opacity: 0.85; }
+.number { font-size: 4.5rem; font-weight: 800; line-height: 1.1; }
+.actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin-top: 1.25rem; }

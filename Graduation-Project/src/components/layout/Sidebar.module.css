@@ -1,0 +1,11 @@
+.sidebar { width: 240px; flex-shrink: 0; background: #fff; border-right: 1px solid var(--mq-border); padding: 1rem 0.75rem; position: sticky; top: 68px; height: calc(100vh - 68px); overflow-y: auto; }
+.link { display: flex; align-items: center; gap: 0.75rem; padding: 0.65rem 0.85rem; border-radius: 10px; color: var(--mq-muted); font-weight: 600; margin-bottom: 0.2rem; }
+.link:hover { background: var(--mq-bg); color: var(--mq-primary); }
+.active, .active:hover { background: var(--mq-soft); color: var(--mq-primary); }
+.overlay { display: none; }
+
+@media (max-width: 991px) {
+  .sidebar { position: fixed; z-index: 1025; left: 0; transform: translateX(-100%); visibility: hidden; transition: transform 0.2s, visibility 0.2s; }
+  .open { transform: none; visibility: visible; }
+  .overlay { display: block; position: fixed; inset: 68px 0 0; z-index: 1020; background: rgba(20, 33, 51, 0.4); border: 0; }
+}

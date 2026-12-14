@@ -1,0 +1,3 @@
+.logo { display: inline-flex; align-items: center; gap: 0.5rem; font-weight: 800; font-size: 1.2rem; color: var(--mq-text); }
+.mark { display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; background: var(--mq-primary); color: #fff; font-size: 1.3rem; }
+.light { color: #fff; }

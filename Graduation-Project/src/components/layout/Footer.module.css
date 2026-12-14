@@ -1,0 +1,7 @@
+.footer { background: #1d3552; color: #c5d3e4; padding: 3rem 0 1.5rem; }
+.footer a:not([class]) { display: block; color: #c5d3e4; margin-bottom: 0.4rem; }
+.footer a:hover { color: #fff; }
+.text { max-width: 340px; margin-top: 0.75rem; }
+.heading { color: #fff; font-size: 0.95rem; margin-bottom: 0.75rem; }
+.note { border-top: 1px solid rgba(255, 255, 255, 0.15); padding-top: 1.25rem; margin: 2rem 0 0; font-size: 0.85rem; }
+.compact { padding: 1rem; text-align: center; font-size: 0.8rem; color: var(--mq-muted); }

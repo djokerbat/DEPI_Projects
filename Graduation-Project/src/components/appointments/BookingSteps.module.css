@@ -1,0 +1,6 @@
+.steps { display: flex; gap: 0.5rem; list-style: none; padding: 0; margin-bottom: 1.5rem; }
+.step { flex: 1; display: flex; align-items: center; gap: 0.5rem; border-top: 3px solid var(--mq-border); padding-top: 0.6rem; color: var(--mq-muted); font-weight: 600; font-size: 0.875rem; }
+.number { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--mq-border); flex-shrink: 0; }
+.active, .done { border-color: var(--mq-primary); color: var(--mq-text); }
+.active .number, .done .number { background: var(--mq-primary); color: #fff; }
+@media (max-width: 575px) { .label { display: none; } .step { justify-content: center; } }

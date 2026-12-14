@@ -1,0 +1,4 @@
+.item { display: flex; gap: 0.85rem; align-items: flex-start; padding: 1rem 1.25rem; border-bottom: 1px solid var(--mq-border); }
+.item:last-child { border-bottom: 0; }
+.unread { background: #f1f6fb; box-shadow: inset 3px 0 0 var(--mq-accent); }
+.icon { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--mq-soft); color: var(--mq-primary); flex-shrink: 0; }

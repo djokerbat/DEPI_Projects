@@ -1,0 +1,6 @@
+.backdrop { position: fixed; inset: 0; z-index: 1080; background: rgba(20, 33, 51, 0.55); display: grid; place-items: center; padding: 1rem; }
+.dialog { background: #fff; border-radius: 16px; width: 100%; max-width: 480px; max-height: calc(100vh - 2rem); display: flex; flex-direction: column; outline: none; box-shadow: 0 20px 50px rgba(20, 33, 51, 0.25); }
+.large { max-width: 720px; }
+.header, .footer { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 1rem 1.25rem; border-bottom: 1px solid var(--mq-border); }
+.footer { justify-content: flex-end; flex-wrap: wrap; border-top: 1px solid var(--mq-border); border-bottom: 0; }
+.body { padding: 1.25rem; overflow-y: auto; }

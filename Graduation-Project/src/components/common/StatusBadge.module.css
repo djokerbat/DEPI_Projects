@@ -1,0 +1,7 @@
+.badge { display: inline-block; padding: 0.2rem 0.65rem; border-radius: 99px; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.Pending, .Waiting { background: #fdf0df; color: #8a4f0f; }
+.Confirmed, .Called { background: #dfeaf6; color: #274a72; }
+.InProgress { background: #345d8c; color: #fff; }
+.Completed { background: #e0f2e9; color: #1f6b45; }
+.Cancelled { background: #eef0f3; color: #596273; }
+.Skipped { background: #fde8e8; color: #9b2c2c; }
