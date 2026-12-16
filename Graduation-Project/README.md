@@ -1,91 +1,46 @@
-# MediQueue – Smart Clinic Appointment & Queue Tracker
+# MediQueue — Smart Clinic & Queue Management System
 
-A university graduation project for the Front-End Development track. Patients discover nearby medical centers and private clinics, filter doctors by specialty and location, book appointments, and track their place in the queue. Reception (admin) manages locations, doctors, appointments, patients and the daily queue.
+A role-based React web application built for **DEPI Graduation Project** that connects patients with clinics across **Gharbia Governorate**, enabling structured 15-minute appointment booking, real-time queue tracking, live clinic queue management, and post-visit doctor ratings.
 
-> **This is a front-end simulation. There is no backend, server, database or custom API.** All data lives in the current browser only and is not synchronized between devices or users. Clinic names, addresses, phone numbers, coordinates and social links are fictional demo records and must not be used as real medical contact information.
+## Key Features
 
-## التشغيل بسرعة (Arabic quick start)
+- **Landing & Role-Based Onboarding**
+  - Clean welcome page (`/`) with direct **Log In** (`/login`) and **Create Account** (`/choose-role`) flows.
+  - Separate registration forms for **Patient** (Full Name, Phone, Gharbia City, Password) and **Doctor** (Full Name, Phone, Arabic Medical Specialty, Gharbia City, Exact Clinic Address, Working Hours, Password) with strict validation.
+- **Patient Portal (`/patient`)**
+  - **Book Appointment**: City-aware nearby clinic recommendations, interactive Gharbia city switcher, medical specialty discovery (including newly registered doctors), specialty doctors listing with sorting (**Nearest to Me** / **Highest Rated**), and 15-minute slot booking generated dynamically from each doctor's working hours with real double-booking prevention.
+  - **My Queue**: Real-time queue ticket tracking (`Current Turn in Clinic`, `Your Ticket Number`, `Status & Estimated Wait`), urgent live alert banners when you are next or called inside, and booking cancellation.
+  - **My Profile**: Patient profile details plus **Past Visits & Doctor Reviews** with interactive star ratings that update each doctor's average rating across the platform.
+- **Doctor Clinic Dashboard (`/assistant`)**
+  - Live consultation control panel showing **Inside Consultation Room Now** and **Next Patient (Up Next)** with one-click **Admit Next Patient** that updates patient queues in real time (even across open browser tabs via `localStorage` storage events) and moves completed consultations into the patient's review history.
+  - **Today's Bookings List** with color-coded statuses, **Add Walk-in Booking** modal, and **Reset Queue for Demo**.
 
-1. ثبّتي Node.js نسخة 20 أو أحدث من nodejs.org.
-2. فكي ضغط الملف وافتحي الفولدر `mediqueue` في VS Code.
-3. في الـ Terminal: `npm install` وبعدها `npm run dev`.
-4. افتحي الرابط الظاهر (غالبًا http://localhost:5173).
+## Demo Accounts (Pre-Seeded)
 
-## Technologies
+| Role | Phone Number | Password | Name |
+| --- | --- | --- | --- |
+| **Patient** | `01012345678` | `123456` | Mariam Ahmed (Ticket `#13` with Dr. Ahmed El-Menshawy) |
+| **Doctor** | `01098765432` | `123456` | Dr. Ahmed El-Menshawy (Clinic Queue `#11` Inside, `#12` Up Next) |
 
-React 18 + Vite · JavaScript (ES6+) and JSX · Bootstrap 5 · CSS Modules · React Router DOM 7 · Context API · Axios · FullCalendar React · React Icons · React Hot Toast · localStorage
+> **Tip for Live Demo:** Open two browser tabs — log in as the **Doctor** in Tab 1 and **Patient** in Tab 2 (`My Queue`). Clicking **Admit Next Patient** in the Doctor tab updates the Patient tab automatically in real time!
 
-## Installation and running
+## Tech Stack
 
-Requires Node.js 20 or newer.
+- **React 19** + **Vite 8**
+- **Tailwind CSS v4** (`@tailwindcss/vite`)
+- **React Router v7** (`react-router-dom`)
+- **Lucide Icons** (`lucide-react`)
+
+## Running Locally
 
 ```bash
 npm install
-npm run dev       # development server
-npm run build     # production build into dist/
-npm run preview   # serve the production build
+npm run dev
 ```
 
-## Demo credentials
+## Production Build & Lint
 
-| Role | Email | Password |
-| --- | --- | --- |
-| Patient | patient@mediqueue.demo | 123456 |
-| Admin / Receptionist | admin@mediqueue.demo | 123456 |
-
-Demo authentication only. Passwords are stored in plain text in localStorage, which is **not** secure for real use.
-
-## Folder structure
-
+```bash
+npm run lint
+npm run build
 ```
-src/
-  assets/        (reserved for local images)
-  components/    common, layout, doctors, appointments, queue, calendar, dashboard
-  pages/         public, patient, admin
-  Context/       UserContext (authentication) · DataContext (clinic data)
-  hooks/         useAuth, useData, usePatientData, useForm, …
-  services/      Axios client, health API, seed data, storage initialization
-  utils/         pure logic: queue, schedule, actions, validators, dates
-  routes/        router, ProtectedRoutes, AdminRoutes, GuestRoutes
-  styles/        global theme
-```
-
-## How the data works (localStorage)
-
-`services/initStorage.js` runs before the app renders and fills any missing key with demo data: `mq_users`, `mq_session`, `mq_clinics`, `mq_doctors`, `mq_appointments`, `mq_queue`, `mq_notifications`.
-
-- With "Remember me" the session is kept in localStorage; without it, in sessionStorage (until the tab closes).
-- Sample dates are generated relative to the day the data is first created. **Before a demo on a later day, sign in as admin and click "Reset demo data"** to get a live queue for today.
-- Two tabs of the same browser stay in step. To show patient and admin side by side, sign in to each with "Remember me" turned off.
-
-## API usage
-
-Preventive health topics are requested with Axios from the public, key-free **MyHealthfinder API** (U.S. Office of Disease Prevention and Health Promotion):
-`GET https://odphp.health.gov/myhealthfinder/api/v4/itemlist.json?Type=topic`
-
-If the request fails (offline, blocked, or changed), the app shows local sample topics and says so on screen. The API has no clinic data, so doctors, appointments and queues are seeded locally.
-
-Photographs are loaded from Unsplash (internet required). If a doctor photo cannot load, initials are shown.
-
-## Clinic discovery and booking
-
-- The Clinics page supports Medical Centers and Private Clinics, with address, phone, WhatsApp, working hours, social links and map directions.
-- Use my location requests browser geolocation permission and sorts the sample clinics by straight-line distance. If permission is declined, filter manually by area.
-- The booking flow is Clinic → Specialty → Doctor → Date & time → Confirm. Doctors are assigned to one demo location in the seed data. A Private Clinic is limited to one assigned doctor; Medical Centers can have multiple doctors.
-- Admin → Clinics can add, edit and delete locations. Admin → Doctors assigns each doctor to a location.
-- Google Maps directions open externally. The listed clinic details and coordinates are fictional sample data.
-
-## Queue rules
-
-- One queue per **doctor + date + period** (morning 9–13, evening 17–21).
-- Booking creates a **Pending** appointment with an Appointment ID. When reception **confirms** it, a separate queue number is assigned.
-- Call Next → Start → Complete. A patient can be skipped and recalled. Only today's queue can be managed.
-- Estimated wait = patients ahead × 15 minutes.
-- Notifications are simulated in-app messages; there are no real push notifications.
-
-## Suggested demo script
-
-1. Sign in as patient → book an appointment.
-2. Sign in as admin → Appointments → confirm it.
-3. Admin → Queue → Call Next, Start, Complete.
-4. Sign in as patient → My Queue and Notifications.
