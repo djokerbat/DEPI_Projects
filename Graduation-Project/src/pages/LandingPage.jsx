@@ -108,7 +108,7 @@ export function LandingPage() {
 
               <div className="relative aspect-square overflow-hidden rounded-[28px] border-[6px] border-white bg-[#ece8e1] shadow-[0_24px_60px_-18px_rgba(16,68,58,0.22)] dark:border-slate-800 dark:bg-slate-900 dark:shadow-[0_24px_60px_-18px_rgba(0,0,0,0.6)]">
                 <img
-                  src="/images/hero-doctor.jpg"
+                  src={`${import.meta.env.BASE_URL}images/hero-doctor.jpg`}
                   alt={t('landing', 'heroImageAlt')}
                   className="h-full w-full object-cover object-top"
                 />
