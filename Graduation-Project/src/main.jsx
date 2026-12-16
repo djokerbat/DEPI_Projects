@@ -8,7 +8,7 @@ import './index.css'
 
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename="/DEPI_Projects">
       <SettingsProvider>
         <AuthProvider>
           <App />
